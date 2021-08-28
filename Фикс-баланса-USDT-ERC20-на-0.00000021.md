@@ -10,3 +10,15 @@ end
 ```
 
 Делаем псевдо-депозит на 0.00000021 на баланс бота:
+
+```
+extra_amount = bot_member.get_account('usdt-erc20').amount.to_s.gsub(/^[0-9]+\.[0-9]{6}/,'0.000000').to_d
+diff_amount= 0.00000021
+w=Withdraws::Coin.new(member: bot_member, currency_id: 'usdt-erc20', amount: diff_amount, sum: extra_amount, fee: extra_amount-diff_amount, tid: 'fake-withdraw:1', rid: '/dev/null', blockchain_id: 7)
+w.save validate: false
+w.send(:lock_funds)
+w.send(:unlock_and_sub_funds)
+w.update_column :aasm_state, :succeed
+w.send(:record_submit_operations!)
+w.send(:record_complete_operations!)
+```
