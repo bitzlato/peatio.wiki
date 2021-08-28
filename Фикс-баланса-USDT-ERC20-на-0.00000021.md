@@ -9,6 +9,22 @@ Account.where(currency_id: 'usdt-erc20').select { |a| a.amount.to_s.split('.').s
 end
 ```
 
+Вывод:
+
+```
+0.0000001488
+0.00000066
+0.00000078
+0.00000052018
+0.0000005986
+0.00000069076
+0.00000015
+0.00000048424
+0.00000065324
+0.0000005108
+0.00000015238
+```
+
 Делаем псевдо-депозит на 0.00000021 на баланс бота:
 
 ```
@@ -22,3 +38,5 @@ w.update_column :aasm_state, :succeed
 w.send(:record_submit_operations!)
 w.send(:record_complete_operations!)
 ```
+
+Создан withdraw с ID 74
